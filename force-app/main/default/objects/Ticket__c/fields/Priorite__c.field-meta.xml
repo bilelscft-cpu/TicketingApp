@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField>
+    <fullName>Priorite__c</fullName>
+    <type>Picklist</type>
+    <inlineHelpText>This is the ticket priority</inlineHelpText>
+    <required>true</required>
+    <description>Basse;Moyenne;Haute</description>
+    <label>Priorité</label>
+    <valueSet>
+        <valueSetDefinition>
+            <value>
+                <fullName>Basse</fullName>
+                <label>Basse</label>
+                <default>true</default>
+            </value>
+            <value>
+                <fullName>Moyenne</fullName>
+                <label>Moyenne</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Haute</fullName>
+                <label>Haute</label>
+                <default>false</default>
+            </value>
+            <sorted>true</sorted>
+        </valueSetDefinition>
+    </valueSet>
+    <securityClassification>Internal</securityClassification>
+</CustomField>

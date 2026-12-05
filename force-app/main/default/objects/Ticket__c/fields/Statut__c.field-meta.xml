@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField>
+    <fullName>Statut__c</fullName>
+    <type>Picklist</type>
+    <inlineHelpText>This is the ticket satuts</inlineHelpText>
+    <required>false</required>
+    <description>Nouveau;En cours;En attente;Résolu</description>
+    <label>Statut</label>
+    <valueSet>
+        <valueSetDefinition>
+            <value>
+                <fullName>Nouveau</fullName>
+                <label>Nouveau</label>
+                <default>true</default>
+            </value>
+            <value>
+                <fullName>En cours</fullName>
+                <label>En cours</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>En attente</fullName>
+                <label>En attente</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Résolu</fullName>
+                <label>Résolu</label>
+                <default>false</default>
+            </value>
+            <sorted>true</sorted>
+        </valueSetDefinition>
+    </valueSet>
+    <securityClassification>Internal</securityClassification>
+</CustomField>

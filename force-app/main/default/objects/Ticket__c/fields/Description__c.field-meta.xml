@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField>
+    <fullName>Description__c</fullName>
+    <type>AutoNumber</type>
+    <inlineHelpText>this is your Incident ticket number </inlineHelpText>
+    <required>false</required>
+    <startingNumber>001</startingNumber>
+    <description>This the ticket Number</description>
+    <label>Description</label>
+    <securityClassification>Internal</securityClassification>
+</CustomField>

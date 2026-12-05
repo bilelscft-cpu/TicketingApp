@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject>
+    <pluralLabel>Tickets</pluralLabel>
+    <fullName>Ticket__c</fullName>
+    <description>the tickets objects must contain a description of the issues so the technical support can provide further and fluent response to your querry</description>
+    <nameField>
+        <label>Incident </label>
+        <type>Text</type>
+    </nameField>
+    <enableHistory>true</enableHistory>
+    <enableActivities>true</enableActivities>
+    <enableSearch>true</enableSearch>
+    <enableFeeds>true</enableFeeds>
+    <enableReports>true</enableReports>
+    <enableBulkApi>true</enableBulkApi>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <sharingModel>ReadWrite</sharingModel>
+    <label>Ticket</label>
+    <deploymentStatus>Deployed</deploymentStatus>
+</CustomObject>

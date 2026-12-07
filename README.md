@@ -1,68 +1,86 @@
-# Salesforce DX Project
+# Application de Ticketing Support Informatique avec Chatbot
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+> **Statut :** Stable · **Dernière mise à jour :** [Date du jour]
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+## 1. Objectif du projet
 
-## Prerequisites
+Ce projet est une solution complète de gestion de tickets de support informatique. Il se compose de deux parties :
+1.  **Une application Salesforce** (basée sur Salesforce DX) : Gestion des tickets (objet personnalisé `Ticket__c`), interface de création (LWC) et automatisation (Flow pour l'escalade des tickets urgents).
+2.  **Un Chatbot externe (Node.js)** : Une interface web permettant de créer des tickets directement depuis une conversation, en communiquant avec l'API REST Salesforce.
 
-Before you start, make sure you have:
+## 2. Architecture du projet
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+Ce dépôt GitHub contient l'application Salesforce. Le code du chatbot est hébergé dans un dépôt séparé ([[lien vers le dépôt TicketingChatbot]](https://github.com/bilelscft-cpu/TicketingChatbot).
 
-## Project Structure
+- **Salesforce** : Service Cloud (Developer Edition)
+- **Composant d'interface** : Lightning Web Components (LWC)
+- **Automatisation** : Record-Triggered Flow
+- **Intégration externe** : API REST Salesforce via OAuth 2.0 (Client Credentials Flow)
 
-Your DX project follows this structure:
+## 3. Structure du dépôt Salesforce
 
 
-├── force-app/main/default/   # Métadonnées (Apex, LWC, objets, flows, permission sets…)
+.
+├── force-app/main/default/   # Métadonnées (Objets, LWC, Flows)
 
-├── config/                   # Définitions de scratch orgs
+│   ├── objects/              # Objet Ticket__c et ses champs
+│   ├── lwc/                  # Composant createTicket
+│   ├── flexipages/           # Page Lightning Ticketing_Home
+│   └── flows/                # Flow Escalade_Ticket_Haute
 
-├── scripts/                  # Scripts d'automatisation (Apex anonyme, données de test)
+├── .gitignore                # Fichiers exclus de Git
+└── sfdx-project.json         # Configuration du projet DX
 
-├── manifest/                 # package.xml (si déploiement par manifeste)
+## 4. Démarrage rapide (Salesforce)
+Pour récupérer et déployer ce projet sur votre propre environnement :
 
-├── sfdx-project.json         # Manifeste du projet
+bash
+# 1. Cloner le dépôt
+git clone https://github.com/bilelscft-cpu/TicketingApp.git
+cd TicketingApp
 
-├── .forceignore              # Métadonnées exclues des déploiements/retrieves
+# 2. Autoriser votre org (Sandbox ou Developer Edition)
+sf org login web --alias ma-sandbox --set-default
 
-└── .gitignore
+# 3. Déployer le code source vers l'org
+sf project deploy start --source-dir force-app
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+# 4. Ouvrir l'org pour tester
+sf org open
 
-## Get Started
+##5. Le Chatbot Node.js (Dépôt séparé)
+Le chatbot est une application Node.js/Express. Pour le faire fonctionner :
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+Cloner le dépôt TicketingChatbot.
 
-## Common Salesforce CLI Commands
+Créer une Connected App dans Salesforce avec le flux "Client Credentials".
 
-Here are common CLI commands that you'll use the most:
+Renseigner les identifiants dans un fichier .env.
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+Lancer npm install puis node server.js.
 
-## Use Agentforce Vibes to Build Lightning Apps
+Accéder à http://localhost:3000.
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+## 6. Utilisation
+Dans Salesforce, allez sur l'onglet Ticketing Home.
 
-## Additional Resources
+Remplissez le formulaire pour créer un ticket. Si la priorité est "Haute", un email d'alerte est automatiquement envoyé grâce au Flow.
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+Via le Chatbot, tapez : creer Bug VPN | Impossible de me connecter | Haute pour créer un ticket à la volée.
 
+## 7. Sécurité
+Aucun secret n'est versionné : Les clés d'API et identifiants (.env) sont exclus via .gitignore.
+
+Authentification : Utilisation du flux OAuth 2.0 Client Credentials pour le serveur Node.js.
+
+Permissions : L'application utilise les permissions de l'utilisateur "Run As" défini dans la Connected App.
+
+## 8. Contacts
+Rôle	Nom	Contact
+Développeur / Administrateur	[Votre Nom]	[Votre Email]
+## 9. Ressources
+Salesforce DX Developer Guide https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/
+
+Salesforce CLI Command Reference https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/
+
+Node.js Documentation https://nodejs.org/docs/latest/api/

@@ -17,7 +17,7 @@ Before you start, make sure you have:
 
 Your DX project follows this structure:
 
-.
+
 ├── force-app/main/default/   # Métadonnées (Apex, LWC, objets, flows, permission sets…)
 ├── config/                   # Définitions de scratch orgs
 ├── scripts/                  # Scripts d'automatisation (Apex anonyme, données de test)

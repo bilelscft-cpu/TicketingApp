@@ -17,10 +17,14 @@ Before you start, make sure you have:
 
 Your DX project follows this structure:
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+.
+├── force-app/main/default/   # Métadonnées (Apex, LWC, objets, flows, permission sets…)
+├── config/                   # Définitions de scratch orgs
+├── scripts/                  # Scripts d'automatisation (Apex anonyme, données de test)
+├── manifest/                 # package.xml (si déploiement par manifeste)
+├── sfdx-project.json         # Manifeste du projet
+├── .forceignore              # Métadonnées exclues des déploiements/retrieves
+└── .gitignore
 
 See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
 
